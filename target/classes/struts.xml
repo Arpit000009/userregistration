@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC
+"-//Apache Software Foundation//DTD Struts Configuration 2.5//EN"
+"http://struts.apache.org/dtds/struts-2.5.dtd">
+
+<struts>
+
+<package name="default" namespace="/" extends="json-default">
+
+    <!-- REGISTER USER -->
+   <action name="registerUser"
+        class="com.pro.action.UserAction"
+        method="register">
+
+    <!-- when validation fails -->
+    <result name="input" type="json">
+        <param name="includeProperties">
+            success,
+            fieldErrorsMap
+        </param>
+    </result>
+
+    <!-- when success -->
+    <result name="success" type="json">
+        <param name="includeProperties">
+            success,
+            fieldErrorsMap
+        </param>
+    </result>
+
+</action>
+
+    <!-- LIST USERS -->
+    <action name="listUsers"
+            class="com.pro.action.UserAction"
+            method="list">
+            
+
+        <result name="success" type="json"/>
+    </action>
+
+</package>
+</struts>
